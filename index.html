@@ -1,1 +1,1354 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SIXTY-FOUR - A Chess Gallery & Showcase</title>
 
+    <!-- 
+  Bootstrap components used
+    1. Navbar (collapse)   6. Buttons
+    2. Scrollspy           7. Offcanvas
+    3. Carousel            8. Progress bars
+    4. Cards + Modal       9. Accordion
+    5. Badges
+   -->
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      /* keep the sticky navbar from covering the top of a section when a nav link is clicked */
+      section[id],
+      header[id],
+      div#categories {
+        scroll-margin-top: 70px;
+      }
+      .gallery-img {
+        height: 200px;
+        width: 100%;
+        object-fit: cover;
+      }
+      .carousel-img {
+        height: 380px;
+        object-fit: cover;
+      }
+      .gallery-card {
+        cursor: pointer;
+        transition:
+          box-shadow 0.2s ease,
+          transform 0.2s ease;
+      }
+      .gallery-card:hover {
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        transform: translateY(-4px);
+      }
+    </style>
+
+  </head>
+  <body
+    data-bs-spy="scroll"
+    data-bs-target="#mainNav"
+    data-bs-offset="90"
+    tabindex="0"
+  >
+    <!-- ============ NAVBAR ============ -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+      <div class="container">
+        <a class="navbar-brand" href="#home">SIXTY-FOUR &#9822;</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNav"
+          aria-controls="mainNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+            <li class="nav-item">
+              <a class="nav-link" href="#opening">Gallery</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#categories">Categories</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#about">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+            <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+              <button
+                class="btn btn-warning btn-sm"
+                type="button"
+                data-bs-toggle="offcanvas"
+                data-bs-target="#challengeOffcanvas"
+                aria-controls="challengeOffcanvas"
+              >
+                Send a Challenge
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ============ HERO ============ -->
+    <header id="home" class="bg-dark text-white text-center py-5">
+      <div class="container">
+        <p class="text-uppercase text-warning small mb-2">
+          A Chess Gallery & Showcase
+        </p>
+        <h1 class="display-5 fw-bold">Every Game Tells a Story</h1>
+        <p class="lead mx-auto" style="max-width: 560px">
+          Sixty-four squares, sixteen pieces a side, and centuries of games
+          worth remembering. Explore the opening, the middlegame, and the
+          endgame — in pictures.
+        </p>
+        <p class="fst-italic text-warning">
+          1.e4 e5 2.Nf3 — and so it begins.
+        </p>
+        <a href="#opening" class="btn btn-warning btn-lg me-2 mt-3"
+          >Enter the Gallery</a
+        >
+        <a href="#about" class="btn btn-outline-light btn-lg mt-3"
+          >About the Project</a
+        >
+
+        <div class="row mt-5 g-3">
+          <div class="col-6 col-md-3">
+            <div class="fs-2 fw-bold text-warning">64</div>
+            <div class="small text-white-50">Squares on the board</div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="fs-2 fw-bold text-warning">12</div>
+            <div class="small text-white-50">Images in the gallery</div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="fs-2 fw-bold text-warning">3</div>
+            <div class="small text-white-50">Phases of every game</div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="fs-2 fw-bold text-warning">1</div>
+            <div class="small text-white-50">Board, endless stories</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============ CATEGORY QUICK-JUMP ============ -->
+    <div id="categories" class="bg-secondary py-3">
+      <div class="container text-center">
+        <a href="#opening" class="btn btn-outline-light btn-sm mx-1">Opening</a>
+        <a href="#middlegame" class="btn btn-outline-light btn-sm mx-1"
+          >Middlegame</a
+        >
+        <a href="#endgame" class="btn btn-outline-light btn-sm mx-1">Endgame</a>
+      </div>
+    </div>
+
+    <!-- ============ FEATURED CAROUSEL ============ -->
+    <div id="spotlightCarousel" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-indicators">
+        <button
+          type="button"
+          data-bs-target="#spotlightCarousel"
+          data-bs-slide-to="0"
+          class="active"
+          aria-current="true"
+          aria-label="Slide 1"
+        ></button>
+        <button
+          type="button"
+          data-bs-target="#spotlightCarousel"
+          data-bs-slide-to="1"
+          class=""
+          aria-current="false"
+          aria-label="Slide 2"
+        ></button>
+        <button
+          type="button"
+          data-bs-target="#spotlightCarousel"
+          data-bs-slide-to="2"
+          class=""
+          aria-current="false"
+          aria-label="Slide 3"
+        ></button>
+      </div>
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img
+            src="J._R._Capablanca_at_chess_tournament.jpg"
+            class="d-block w-100 carousel-img"
+            alt="Capablanca at the Board"
+          />
+          <div
+            class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-2"
+          >
+            <span class="badge bg-warning text-dark"> Vintage Capablanca style</span>
+            <h3>Capablanca at the Board</h3>
+            <p>The “Chess Machine” — world champion, 1921–1927.</p>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img
+            src = "Contestants_at_the_Hastings_1895.jpg"
+            class="d-block w-100 carousel-img"
+            alt="Hastings, 1895"
+          />
+          <div
+            class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-2"
+          >
+            <span class="badge bg-warning text-dark">Contestants w/ Hastings</span>
+            <h3>Hastings, 1895</h3>
+            <p>One of the strongest tournaments of the 19th century.</p>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img
+            src = "Kids_chess_tournament.jpg"
+            class="d-block w-100 carousel-img"
+            alt="The Next Generation"
+          />
+          <div
+            class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-2"
+          >
+            <span class="badge bg-warning text-dark">Future GrandMasters</span>
+            <h3>The Next Generation</h3>
+            <p>Every grandmaster started with their first tournament.</p>
+          </div>
+        </div>
+      </div>
+      <button
+        class="carousel-control-prev"
+        type="button"
+        data-bs-target="#spotlightCarousel"
+        data-bs-slide="prev"
+      >
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button
+        class="carousel-control-next"
+        type="button"
+        data-bs-target="#spotlightCarousel"
+        data-bs-slide="next"
+      >
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+
+    <!-- ============ GALLERY SECTIONS (Opening / Middlegame / Endgame) ============ -->
+    <section id="opening" class="py-5">
+      <div class="container">
+        <div class="mb-4">
+          <span class="badge bg-danger">Opening</span>
+          <h2 class="mt-2">The Opening</h2>
+          <p class="text-muted mb-0">
+            Setting the board — pieces, sets, and the positions where every game
+            begins.
+          </p>
+        </div>
+        <div class="row g-2">
+          <div class="col-6 col-md-4 col-lg-2">
+            <div
+              class="card h-100 shadow-sm gallery-card"
+              role="button"
+              tabindex="0"
+              data-bs-toggle="modal"
+              data-bs-target="#img01Modal"
+            >
+              <div class="position-relative">
+                <img
+                  src = "e4_opening.jpg"
+                  class="card-img-top gallery-img"
+                  alt="King's Pawn Game (Open Game)"
+                  loading="lazy"
+                />
+                <span class="badge bg-dark position-absolute top-0 start-0 m-2"
+                  >1.e4</span
+                >
+              </div>
+              <div class="card-body">
+                <h3 class="h6 card-title mb-1">King's Pawn Game (Open Game)</h3>
+                <p class="card-text small text-muted mb-0">
+                Claims the center immediately and opens lines for the queen and bishop.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <div
+              class="card h-100 shadow-sm gallery-card"
+              role="button"
+              tabindex="0"
+              data-bs-toggle="modal"
+              data-bs-target="#img02Modal"
+            >
+              <div class="position-relative">
+                <img
+                src = "d4_opening.jpg"
+                  class="card-img-top gallery-img"
+                  alt="Queen's Pawn Game (Closed Game)"
+                  loading="lazy"
+                />
+                <span class="badge bg-dark position-absolute top-0 start-0 m-2"
+                  >2. d4</span
+                >
+              </div>
+              <div class="card-body">
+                <h3 class="h6 card-title mb-1">Queen's Pawn Game (Closed Game)</h3>
+                <p class="card-text small text-muted mb-0">
+                  Claims the center more solidly, favoring slower, strategic play.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <div
+              class="card h-100 shadow-sm gallery-card"
+              role="button"
+              tabindex="0"
+              data-bs-toggle="modal"
+              data-bs-target="#img03Modal"
+            >
+              <div class="position-relative">
+                <img
+                src="Nf3_opening.jpg"
+                  class="card-img-top gallery-img"
+                  alt="Réti Opening"
+                  loading="lazy"
+                />
+                <span class="badge bg-dark position-absolute top-0 start-0 m-2"
+                  >3. Nf3</span
+                >
+              </div>
+              <div class="card-body">
+                <h3 class="h6 card-title mb-1">Réti Opening</h3>
+                <p class="card-text small text-muted mb-0">
+                  Develops a knight first, controlling the center from the flank instead of occupying it.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <div
+              class="card h-100 shadow-sm gallery-card"
+              role="button"
+              tabindex="0"
+              data-bs-toggle="modal"
+              data-bs-target="#img04Modal"
+            >
+              <div class="position-relative">
+                <img
+                src="c4_opening.jpg"
+                  class="card-img-top gallery-img"
+                  alt="English Opening"
+                  loading="lazy"
+                />
+                <span class="badge bg-dark position-absolute top-0 start-0 m-2"
+                  >4. c4</span
+                >
+              </div>
+              <div class="card-body">
+                <h3 class="h6 card-title mb-1">English Opening</h3>
+                <p class="card-text small text-muted mb-0">
+                  A flank move that pressures the center from the side, especially d5.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <div
+              class="card h-100 shadow-sm gallery-card"
+              role="button"
+              tabindex="0"
+              data-bs-toggle="modal"
+              data-bs-target="#img05Modal"
+            >
+              <div class="position-relative">
+                <img
+                src="g3_opening.jpg"
+                  class="card-img-top gallery-img"
+                  alt="King's Fianchetto Opening"
+                  loading="lazy"
+                />
+                <span class="badge bg-dark position-absolute top-0 start-0 m-2"
+                  >5. g3</span
+                >
+              </div>
+              <div class="card-body">
+                <h3 class="h6 card-title mb-1">King's Fianchetto Opening</h3>
+                <p class="card-text small text-muted mb-0">
+                  Prepares to fianchetto the bishop to g2 for long-diagonal control.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-2">
+            <div
+              class="card h-100 shadow-sm gallery-card"
+              role="button"
+              tabindex="0"
+              data-bs-toggle="modal"
+              data-bs-target="#img06Modal"
+            >
+              <div class="position-relative">
+                <img
+                src="Nf6_opening.jpg"
+                  class="card-img-top gallery-img"
+                  alt="Alekhine Defense"
+                  loading="lazy"
+                />
+                <span class="badge bg-dark position-absolute top-0 start-0 m-2"
+                  >6. Nf6</span
+                >
+              </div>
+              <div class="card-body">
+                <h3 class="h6 card-title mb-1">Alekhine Defense</h3>
+                <p class="card-text small text-muted mb-0">
+                  An aggressive opening where Black responds to 1.e4 with 1.Nf6.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section> 
+    <section id="middlegame" class="py-5">
+      <div class="container">
+        <div class="mb-4">
+          <span class="badge bg-danger">Middlegame</span>
+          <h2 class="mt-2">The Middlegame</h2>
+          <p class="text-muted mb-0">
+            The phase of chess after the opening where players focus on developing attacks, improving piece positions, creating tactics, and gaining material or positional advantages.
+          </p>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div
+              class="card h-100 shadow-sm gallery-card"
+              role="button"
+              tabindex="0"
+              data-bs-toggle="modal"
+              data-bs-target="#img07Modal"
+            >
+              <div class="position-relative">
+                <img
+                src="Contestants_at_the_Hastings_1895.jpg"
+                  class="card-img-top gallery-img"
+                  alt="Hastings, 1895"
+                  loading="lazy"
+                />
+              </div>
+              <div class="card-body">
+                <h3 class="h6 card-title mb-1">Hastings, 1895</h3>
+                <p class="card-text small text-muted mb-0">
+                  One of the strongest tournaments of the 19th century.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div
+              class="card h-100 shadow-sm gallery-card"
+              role="button"
+              tabindex="0"
+              data-bs-toggle="modal"
+              data-bs-target="#img08Modal"
+            >
+              <div class="position-relative">
+                <img
+                src="Paul_Morphy_Memorial_Chess_Tournament_2012_16.jpg"
+                  class="card-img-top gallery-img"
+                  alt="Morphy Memorial, 2012"
+                  loading="lazy"
+                />
+              </div>
+              <div class="card-body">
+                <h3 class="h6 card-title mb-1">Morphy Memorial, 2012</h3>
+                <p class="card-text small text-muted mb-0">
+                  Modern players carrying forward a 19th-century legacy.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div
+              class="card h-100 shadow-sm gallery-card"
+              role="button"
+              tabindex="0"
+              data-bs-toggle="modal"
+              data-bs-target="#img09Modal"
+            >
+              <div class="position-relative">
+                <img
+                src="J._R._Capablanca_at_chess_tournament.jpg"
+                  class="card-img-top gallery-img"
+                  alt="Capablanca at the Board"
+                  loading="lazy"
+                />
+              </div>
+              <div class="card-body">
+                <h3 class="h6 card-title mb-1">Capablanca at the Board</h3>
+                <p class="card-text small text-muted mb-0">
+                  The “Chess Machine” — world champion, 1921–1927.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div
+              class="card h-100 shadow-sm gallery-card"
+              role="button"
+              tabindex="0"
+              data-bs-toggle="modal"
+              data-bs-target="#img10Modal"
+            >
+              <div class="position-relative">
+                <img
+                src="London_1883_chess_tournament.jpg"
+                  class="card-img-top gallery-img"
+                  alt="London, 1883"
+                  loading="lazy"
+                />
+              </div>
+              <div class="card-body">
+                <h3 class="h6 card-title mb-1">London, 1883</h3>
+                <p class="card-text small text-muted mb-0">
+                  A field of masters gathers for one of chess's earliest majors.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="endgame" class="py-5">
+      <div class="container">
+        <div class="mb-4">
+          <span class="badge bg-danger">Endgame</span>
+          <h2 class="mt-2">The Endgame</h2>
+          <p class="text-muted mb-0">
+            The final phase of chess where fewer pieces remain, and players focus on promoting pawns, using the king actively, and converting advantages into checkmate or a winning position.
+          </p>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-md-6">
+            <div
+              class="card h-100 shadow-sm gallery-card"
+              role="button"
+              tabindex="0"
+              data-bs-toggle="modal"
+              data-bs-target="#img11Modal"
+            >
+              <div class="position-relative">
+                <img
+                src="Modern_Day_Chess_Clocks.jpg"
+                  class="card-img-top gallery-img"
+                  alt="Racing the Clock"
+                  loading="lazy"
+                />
+                <span class="badge bg-dark position-absolute top-0 start-0 m-2"
+                  >0:32</span
+                >
+              </div>
+              <div class="card-body">
+                <h3 class="h6 card-title mb-1">Racing the Clock</h3>
+                <p class="card-text small text-muted mb-0">
+                  In blitz chess, the clock is as dangerous as the opponent.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6">
+            <div
+              class="card h-100 shadow-sm gallery-card"
+              role="button"
+              tabindex="0"
+              data-bs-toggle="modal"
+              data-bs-target="#img12Modal"
+            >
+              <div class="position-relative">
+                <img
+                src="endgame.jpg"
+                  class="card-img-top gallery-img"
+                  alt="The Next Generation"
+                  loading="lazy"
+                />
+                <span class="badge bg-dark position-absolute top-0 start-0 m-2"
+                  >Future GM</span
+                >
+              </div>
+              <div class="card-body">
+                <h3 class="h6 card-title mb-1">The Next Generation</h3>
+                <p class="card-text small text-muted mb-0">
+                  Every grandmaster started with their first tournament.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="py-5 bg-light">
+      <div class="container">
+        <div class="row g-4">
+          <!-- responsive config #5: col-lg-5 / col-lg-7 -->
+          <div class="col-lg-5">
+            <span class="badge bg-danger">About</span>
+            <h2 class="mt-2">Three Phases, One Game</h2>
+            <p class="text-muted">
+              SIXTY-FOUR is a student showcase project for CCS114 — Web
+              Technologies, organized the way a real game of chess unfolds.
+              Every image lives inside the phase of the game it represents,
+              instead of one flat grid.
+            </p>
+
+            <div class="mt-4">
+              <p class="small mb-1 d-flex justify-content-between">
+                <span>Opening — setup & equipment</span
+                ><span>6 images</span>
+              </p>
+              <div class="progress mb-3">
+                <div class="progress-bar bg-warning" style="width: 100%"></div>
+              </div>
+              <p class="small mb-1 d-flex justify-content-between">
+                <span>Middlegame — masters & tournaments</span
+                ><span>4 images</span>
+              </p>
+              <div class="progress mb-3">
+                <div class="progress-bar bg-success" style="width: 66%"></div>
+              </div>
+              <p class="small mb-1 d-flex justify-content-between">
+                <span>Endgame — the clock & next generation</span
+                ><span>2 images</span>
+              </p>
+              <div class="progress mb-3">
+                <div class="progress-bar bg-danger" style="width: 33%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="accordion" id="aboutAccordion">
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button
+                    class="accordion-button"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#collapseOpening"
+                  >
+                    The Opening
+                  </button>
+                </h3>
+                <div
+                  id="collapseOpening"
+                  class="accordion-collapse collapse show"
+                  data-bs-parent="#aboutAccordion"
+                >
+                  <div class="accordion-body">
+                    The first stage of any game, where players develop their
+                    pieces and fight for control of the center. Here it's
+                    represented by the board and pieces themselves — the
+                    equipment every story starts with.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#collapseMiddlegame"
+                  >
+                    The Middlegame
+                  </button>
+                </h3>
+                <div
+                  id="collapseMiddlegame"
+                  class="accordion-collapse collapse"
+                  data-bs-parent="#aboutAccordion"
+                >
+                  <div class="accordion-body">
+                    Where plans collide and games are won or lost. This section
+                    features the masters and tournaments — from Hastings
+                    1895 to modern memorials — that made chess history.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#collapseEndgame"
+                  >
+                    The Endgame
+                  </button>
+                </h3>
+                <div
+                  id="collapseEndgame"
+                  class="accordion-collapse collapse"
+                  data-bs-parent="#aboutAccordion"
+                >
+                  <div class="accordion-body">
+                    Every game ends, but the game itself continues —
+                    through the clock that pressures every decision, and the
+                    next generation of players just starting their first
+                    tournaments.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MODALS ============ -->
+    <div
+      class="modal fade"
+      id="img01Modal"
+      tabindex="-1"
+      aria-labelledby="img01ModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="img01ModalLabel">
+              King's Pawn Game (Open Game) <span class="badge bg-secondary">1. e4</span>
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <img
+            src="e4_opening.jpg"
+              class="img-fluid rounded mb-3"
+              alt="King's Pawn Game (Open Game)"
+            />
+            <p class="mb-0">
+              A macro view of the pieces at rest. In algebraic notation, 1.e4 is
+              the most classical opening move in chess, staking a claim on the
+              center from the very first move.
+            </p>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="modal fade"
+      id="img02Modal"
+      tabindex="-1"
+      aria-labelledby="img02ModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="img02ModalLabel">
+              Queen's Pawn Game (Closed Game) <span class="badge bg-secondary">2. d4</span>
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <img
+            src="d4_opening.jpg"
+              class="img-fluid rounded mb-3"
+              alt="Queen's Pawn Game (Closed Game)"
+            />
+            <p class="mb-0">
+              Before the first move, every piece already has a role. 1.d4 is the
+              queen's pawn opening — quieter than 1.e4, but just as ambitious
+              about the center.
+            </p>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="modal fade"
+      id="img03Modal"
+      tabindex="-1"
+      aria-labelledby="img03ModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="img03ModalLabel">
+              Réti Opening <span class="badge bg-secondary">3. Nf3</span>
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <img
+            src="Nf3_opening.jpg"
+              class="img-fluid rounded mb-3"
+              alt="Réti Opening"
+            />
+            <p class="mb-0">
+              1.Nf3 develops a knight before committing any pawns — a flexible
+              first move that can transpose into almost any opening system.
+            </p>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="modal fade"
+      id="img04Modal"
+      tabindex="-1"
+      aria-labelledby="img04ModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="img04ModalLabel">
+              English Opening <span class="badge bg-secondary">4. c4</span>
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <img
+              src="c4_opening.jpg"
+              class="img-fluid rounded mb-3"
+              alt="English Opening"
+            />
+            <p class="mb-0">
+              This is the Staunton pattern — the official design standard for
+              tournament play. 1.c4, the English Opening, is named after English
+              master Howard Staunton himself.
+            </p>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="modal fade"
+      id="img05Modal"
+      tabindex="-1"
+      aria-labelledby="img05ModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="img05ModalLabel">
+              King's Fianchetto Opening <span class="badge bg-secondary">5. g3</span>
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <img
+            src="g3_opening.jpg"
+              class="img-fluid rounded mb-3"
+              alt="King's Fianchetto Opening"
+            />
+            <p class="mb-0">
+              1.g3 quietly prepares to fianchetto the bishop, trading immediate
+              central control for long-term pressure on the diagonal.
+            </p>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="modal fade"
+      id="img06Modal"
+      tabindex="-1"
+      aria-labelledby="img06ModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="img06ModalLabel">
+              Alekhine Defense <span class="badge bg-secondary">6. Nf6</span>
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <img
+            src="Nf6_opening.jpg"
+              class="img-fluid rounded mb-3"
+              alt="Alekhine Defense"
+            />
+            <p class="mb-0">
+              A few moves in, both sides have committed to a structure. This is
+              the moment an opening quietly becomes a middlegame.
+            </p>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="modal fade"
+      id="img07Modal"
+      tabindex="-1"
+      aria-labelledby="img07ModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="img07ModalLabel">
+              Hastings, 1895
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <img
+            src="Contestants_at_the_Hastings_1895.jpg"
+              class="img-fluid rounded mb-3"
+              alt="Hastings, 1895"
+            />
+            <p class="mb-0">
+              The Hastings 1895 tournament gathered nearly every leading master
+              of the era and is still remembered as one of the great classical
+              events in chess history.
+            </p>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="modal fade"
+      id="img08Modal"
+      tabindex="-1"
+      aria-labelledby="img08ModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="img08ModalLabel">
+              Morphy Memorial, 2012
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <img
+            src="Paul_Morphy_Memorial_Chess_Tournament_2012_16.jpg"
+              class="img-fluid rounded mb-3"
+              alt="Morphy Memorial, 2012"
+            />
+            <p class="mb-0">
+              Named after Paul Morphy, the American prodigy who dominated the
+              chess world in the 1850s, this memorial tournament keeps his name
+              in active competition.
+            </p>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="modal fade"
+      id="img09Modal"
+      tabindex="-1"
+      aria-labelledby="img09ModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="img09ModalLabel">
+              Capablanca at the Board
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <img
+            src="J._R._Capablanca_at_chess_tournament.jpg"
+              class="img-fluid rounded mb-3"
+              alt="Capablanca at the Board"
+            />
+            <p class="mb-0">
+              José Raúl Capablanca was famous for his effortless, almost
+              intuitive style. He lost only a handful of games across his entire
+              competitive career.
+            </p>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="modal fade"
+      id="img10Modal"
+      tabindex="-1"
+      aria-labelledby="img10ModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="img10ModalLabel">
+              London, 1883 
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <img
+            src="London_1883_chess_tournament.jpg"
+              class="img-fluid rounded mb-3"
+              alt="London, 1883"
+            />
+            <p class="mb-0">
+              The London 1883 tournament was a landmark event of the Victorian
+              chess era, drawing the strongest players from across Europe to a
+              single hall.
+            </p>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="modal fade"
+      id="img11Modal"
+      tabindex="-1"
+      aria-labelledby="img11ModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="img11ModalLabel">
+              Racing the Clock <span class="badge bg-secondary">0:32</span>
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <img
+            src="Modern_Day_Chess_Clocks.jpg"
+              class="img-fluid rounded mb-3"
+              alt="Racing the Clock"
+            />
+            <p class="mb-0">
+              The chess clock turned a game of pure thought into a game of
+              thought under pressure. In fast time controls, seconds matter as
+              much as squares.
+            </p>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="modal fade"
+      id="img12Modal"
+      tabindex="-1"
+      aria-labelledby="img12ModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="img12ModalLabel">
+              The Endgame sample
+              <span class="badge bg-secondary">Endgame</span>
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <img
+            src="endgame.jpg"
+              class="img-fluid rounded mb-3"
+              alt="The Endgame sample"
+            />
+            <p class="mb-0">
+              With low material and safe kings, the main goals shift from direct mating attacks to active king placement, advancing passed pawns, and achieving pawn promotion.
+            </p>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ OFFCANVAS: CONTACT / CHALLENGE ============ -->
+    <div
+      class="offcanvas offcanvas-end"
+      tabindex="-1"
+      id="challengeOffcanvas"
+      aria-labelledby="challengeOffcanvasLabel"
+    >
+      <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="challengeOffcanvasLabel">
+          Send a Challenge
+        </h5>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="offcanvas"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div class="offcanvas-body">
+        <p class="small text-muted">
+          This form is for demonstration purposes only and does not submit
+          anywhere.
+        </p>
+        <form onsubmit="return false;">
+          <div class="mb-3">
+            <label for="challengeName" class="form-label">Your name</label>
+            <input
+              type="text"
+              class="form-control"
+              id="challengeName"
+              placeholder="e.g. Vincent"
+            />
+          </div>
+          <div class="mb-3">
+            <label for="challengeEmail" class="form-label">Email</label>
+            <input
+              type="email"
+              class="form-control"
+              id="challengeEmail"
+              placeholder="you@example.com"
+            />
+          </div>
+          <div class="mb-3">
+            <label for="challengeMsg" class="form-label">Message</label>
+            <textarea
+              class="form-control"
+              id="challengeMsg"
+              rows="4"
+              placeholder="Care for a game?"
+            ></textarea>
+          </div>
+          <button type="submit" class="btn btn-warning w-100">Send</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ============ FOOTER ============ -->
+    <footer id="contact" class="bg-dark text-white py-4">
+      <div class="container">
+
+        <div class="row g-4">
+          <div class="col-12 col-md-4">
+            <h5>SIXTY-FOUR</h5>
+            <p class="small text-white-50">
+              A responsive chess gallery and showcase, built as a Bootstrap
+              laboratory project for CCS114 — Web Technologies.
+            </p>
+          </div>
+          <div class="col-12 col-md-4">
+            <h5>Explore</h5>
+            <ul class="list-unstyled small">
+              <li><a href="#opening" class="link-light">Opening</a></li>
+              <li><a href="#middlegame" class="link-light">Middlegame</a></li>
+              <li><a href="#endgame" class="link-light">Endgame</a></li>
+              <li><a href="#about" class="link-light">About</a></li>
+            </ul>
+          </div>
+          <div class="col-12 col-md-4">
+            <h5>Contact</h5>
+            <p class="small text-white-50">
+              Have a question about this project?
+            </p>
+            <button
+              class="btn btn-warning btn-sm"
+              type="button"
+              data-bs-toggle="offcanvas"
+              data-bs-target="#challengeOffcanvas"
+            >
+              Send a Challenge
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+
+  </body>
+</html>
